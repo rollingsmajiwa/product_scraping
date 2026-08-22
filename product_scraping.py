@@ -7,4 +7,8 @@ headers = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleW
 response = requests.get(url, headers=headers)
 
 soup = BeautifulSoup(response.content, "html.parser")
-print(soup)
+selected_product_card = soup.select('article.prd')
+for product in selected_product_card:
+    name = product.select_one(".name").text
+    print(name)
+
