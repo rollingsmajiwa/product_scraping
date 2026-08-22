@@ -1,6 +1,7 @@
 import requests
 import json
 from bs4 import BeautifulSoup
+import pandas as pd
 
 API_KEY = "356b71ebdfc8c2f47b4832a8"
 Exchange_url = "https://v6.exchangerate-api.com/v6/356b71ebdfc8c2f47b4832a8/pair/KES/GBP"
@@ -40,11 +41,15 @@ try:
         stored_products = {
             "name": name,
             "price(Ksh)": Initial_price,
-            "new_currency (£)": converted_currency
+            "converted_currency (£)": converted_currency
         }
         cleaned_product_list.append(stored_products)
-        print(cleaned_product_list)
+       
 except ValueError:
     print(f"Something wrong happended: {ValueError}")
 with open("cleaned_product_list.json", "w") as f:
     json.dump(cleaned_product_list, f, indent=4)
+
+df = pd.DataFrame(cleaned_product_list)
+df.to_excel("jumia-products.xlsx")
+print(df)
