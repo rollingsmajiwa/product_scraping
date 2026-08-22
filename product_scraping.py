@@ -1,4 +1,5 @@
 import requests
+import json
 from bs4 import BeautifulSoup
 
 API_KEY = "356b71ebdfc8c2f47b4832a8"
@@ -45,4 +46,5 @@ try:
         print(cleaned_product_list)
 except ValueError:
     print(f"Something wrong happended: {ValueError}")
-
+with open("cleaned_product_list.json", "w") as f:
+    json.dump(cleaned_product_list, f, indent=4)
