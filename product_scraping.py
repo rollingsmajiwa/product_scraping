@@ -9,10 +9,17 @@ response = requests.get(url, headers=headers)
 soup = BeautifulSoup(response.content, "html.parser")
 selected_product_card = soup.select('article.prd')
 
-
+cleaned_product_list = []
 for product in selected_product_card:
     name = product.select_one(".name").text
     price = product.select_one(".prc").text
     corrected_price = price.replace("KSh", "")
-    print(corrected_price)
+   
+
+    stored_products = {
+        "name": name,
+        "price": corrected_price
+    }
+    cleaned_product_list.append(stored_products)
+    print(cleaned_product_list)
 
