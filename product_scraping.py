@@ -6,7 +6,7 @@ Exchange_url = "https://v6.exchangerate-api.com/v6/356b71ebdfc8c2f47b4832a8/pair
 
 data = requests.get(Exchange_url).json()
 rate = data["conversion_rate"]
-print(rate)
+
 
 
 
@@ -18,18 +18,31 @@ response = requests.get(url, headers=headers)
 
 soup = BeautifulSoup(response.content, "html.parser")
 selected_product_card = soup.select('article.prd')
+try:
+    cleaned_product_list = []
+    for product in selected_product_card:
+        name = product.select_one(".name").text
+        price = product.select_one(".prc").text
+        corrected_price = price.replace("KSh", "").replace(",", "").strip()
 
-cleaned_product_list = []
-for product in selected_product_card:
-    name = product.select_one(".name").text
-    price = product.select_one(".prc").text
-    corrected_price = price.replace("KSh", "")
+        if "-" in corrected_price:
+            corrected_price = corrected_price.split("-")[0].strip()
+
+
+        Initial_price = float(corrected_price)
+        converted_currency = round(Initial_price * rate, 2)
    
 
-    stored_products = {
-        "name": name,
-        "price": corrected_price
-    }
-    cleaned_product_list.append(stored_products)
-    # print(cleaned_product_list)
+        
+   
+
+        stored_products = {
+            "name": name,
+            "price(Ksh)": Initial_price,
+            "new_currency (£)": converted_currency
+        }
+        cleaned_product_list.append(stored_products)
+        print(cleaned_product_list)
+except ValueError:
+    print(f"Something wrong happended: {ValueError}")
 
