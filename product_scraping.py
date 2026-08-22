@@ -8,7 +8,11 @@ response = requests.get(url, headers=headers)
 
 soup = BeautifulSoup(response.content, "html.parser")
 selected_product_card = soup.select('article.prd')
+
+
 for product in selected_product_card:
     name = product.select_one(".name").text
-    print(name)
+    price = product.select_one(".prc").text
+    corrected_price = price.replace("KSh", "")
+    print(corrected_price)
 
